@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- pdf.js for rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <!-- pdf-lib for editing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PDF Editor</h1>
+            <div class="controls">
+                <input type="file" id="file-upload" accept="application/pdf">
+                <button id="download-btn" disabled>Download Edited PDF</button>
+            </div>
+        </header>
+
+        <div class="editor-container">
+            <div class="toolbar">
+                <div class="pagination">
+                    <button id="prev-page" disabled>&lt; Prev</button>
+                    <span id="page-info">Page <span id="page-num">0</span> of <span id="page-count">0</span></span>
+                    <button id="next-page" disabled>Next &gt;</button>
+                </div>
+
+                <div class="edit-tools">
+                    <button id="delete-page-btn" disabled>Delete Current Page</button>
+                    <div class="add-text-tool">
+                        <input type="text" id="text-input" placeholder="Enter text to add (click on PDF to place)">
+                        <button id="add-text-btn" disabled>Add Text Mode</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pdf-container" class="pdf-container">
+                <canvas id="pdf-render"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
